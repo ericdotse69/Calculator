@@ -1,0 +1,92 @@
+/* 1. Reset and Base Styles */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+body {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    background-color: #e0e6ed; /* Light grayish-blue background */
+}
+
+/* 2. The Main Calculator Body */
+.calculator {
+    background-color: #222; /* Dark gray */
+    border-radius: 15px;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.3);
+    padding: 20px;
+    width: 320px;
+}
+
+/* 3. The Screen */
+.display {
+    background-color: #333;
+    color: white;
+    font-size: 3rem;
+    text-align: right;
+    padding: 15px 20px;
+    border-radius: 8px;
+    margin-bottom: 20px;
+    /* This prevents long numbers from breaking the layout */
+    overflow-x: auto; 
+    white-space: nowrap;
+}
+
+/* 4. The Grid Layout for Buttons */
+.buttons {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr); /* 4 equal columns */
+    gap: 10px;
+}
+
+/* 5. General Button Styling */
+.btn {
+    border: none;
+    border-radius: 8px;
+    font-size: 1.5rem;
+    padding: 15px;
+    cursor: pointer;
+    transition: background-color 0.1s, transform 0.1s;
+}
+
+/* Make it feel like a real button when clicked */
+.btn:active {
+    transform: scale(0.95);
+}
+
+/* 6. Specific Button Colors */
+.number {
+    background-color: #444;
+    color: white;
+}
+.number:hover { background-color: #555; }
+
+.operator, .equals {
+    background-color: #ff9f0a; /* Apple-style orange */
+    color: white;
+}
+.operator:hover, .equals:hover { background-color: #ffb745; }
+
+.clear {
+    background-color: #a5a5a5;
+    color: black;
+    /* Make the AC button span 3 columns so the layout stays square */
+    grid-column: span 3; 
+}
+.clear:hover { background-color: #d4d4d4; }
+
+/* Target the '0' button and make it span 2 columns */
+#decimal {
+    background-color: #444;
+    color: white;
+}
+#decimal:hover { background-color: #555; }
+
+.buttons button:nth-last-child(3) { 
+    grid-column: span 2;
+}
